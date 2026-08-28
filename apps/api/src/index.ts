@@ -14,6 +14,7 @@ import { ZodError } from 'zod';
 import AppError from './application/erros/app-error.js';
 import { env } from './infra/config/env.js';
 import equipmentPlugin from './infra/http/plugins/equipment-plugin.js';
+import exercisePlugin from './infra/http/plugins/exercise-plugin.js';
 import { LoginPlugin } from './infra/http/plugins/login-plugin.js';
 import logoutPlugin from './infra/http/plugins/logout-plugin.js';
 import { mePlugin } from './infra/http/plugins/me-plugin.js';
@@ -105,6 +106,7 @@ function main() {
 	app.register(logoutPlugin);
 	app.register(equipmentPlugin);
 	app.register(muscleGroupPlugin);
+	app.register(exercisePlugin);
 
 	app.register(ScalarApiReference, {
 		routePrefix: '/docs',

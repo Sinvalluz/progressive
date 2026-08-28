@@ -4,7 +4,6 @@ import type { PrismaClient } from '../../../generated/prisma/client.js';
 
 export default class PrismaMuscleGroupRepository implements MuscleGroupRepository {
 	constructor(private readonly prismaClient: PrismaClient) {}
-
 	async create(muscleGroup: MuscleGroup): Promise<MuscleGroup> {
 		return await this.prismaClient.muscleGroup.create({
 			data: {
@@ -21,6 +20,13 @@ export default class PrismaMuscleGroupRepository implements MuscleGroupRepositor
 	async findAll(): Promise<MuscleGroup[]> {
 		return await this.prismaClient.muscleGroup.findMany();
 	}
+
+	async findManyByIds(muscleGroupIds: string[]): Promise<MuscleGroup[]> {
+		const muscleGroups = await this.prismaClient.muscleGroup.findMany({ where: { id: { in: muscleGroupIds } } });
+
+		return muscleGroups;
+	}
+
 	async findByName(name: string): Promise<MuscleGroup | null> {
 		return await this.prismaClient.muscleGroup.findUnique({ where: { name } });
 	}

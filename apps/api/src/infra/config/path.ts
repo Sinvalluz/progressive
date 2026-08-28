@@ -7,4 +7,5 @@ export const paths = {
 	logout: '/logout',
 	equipment: '/equipments',
 	muscleGroup: '/muscle-group',
+	exercise: '/exercises',
 } as const;
