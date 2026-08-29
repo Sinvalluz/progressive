@@ -1,5 +1,6 @@
 import { PanelRightClose, PanelRightOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import LogoWithName from '../ui/logo-with-name';
 import { SidebarHeader } from '../ui/sidebar';
 
 type AppSidebarHeaderProps = {
@@ -22,10 +23,9 @@ export default function AppSidebarHeader({ collapsed, toggleSidebar }: AppSideba
 				/>
 			) : (
 				<>
-					<img
-						src='./logo-com-nome.svg'
-						alt='logo com nome'
-						loading='eager'
+					<LogoWithName
+						width={150}
+						height={30}
 					/>
 					<PanelRightOpen
 						className='cursor-pointer size-4'
