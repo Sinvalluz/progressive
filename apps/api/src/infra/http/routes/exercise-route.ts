@@ -29,6 +29,8 @@ export default class ExerciseRoute {
 					name: body.name,
 					isCustomized: body.isCustomized,
 					userId: user.id,
+					imgUrl: null,
+					type: body.type,
 					equipmentId: body.equipmentId,
 					muscleGroupsIds: body.muscleGroupsIds,
 				});

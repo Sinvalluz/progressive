@@ -53,6 +53,8 @@ model Exercise {
   id String @id @db.Uuid
   name String @unique
   isCustomized Boolean
+  imgUrl String?
+  type  ExerciseType
   userID String? @db.Uuid
   equipmentId String @db.Uuid
   createdAt DateTime
@@ -78,4 +80,15 @@ model ExerciseMuscleGroup {
 enum Role {
   USER
   ADMIN
+}
+
+enum ExerciseType {
+  WEIGHT_AND_REPS
+  REPS_ONLY
+  BODYWEIGHT_WITH_WEIGHT
+  ASSISTED_BODYWEIGHT
+  DURATION
+  WEIGHT_AND_DURATION
+  DISTANCE_AND_DURATION
+  WEIGHT_AND_DISTANCE
 }

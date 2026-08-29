@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { EquipmentRepository } from '@/domain/equipment/equipment-repository.js';
-import { Exercise } from '@/domain/exercise/exercise.js';
+import { Exercise, type ExerciseType } from '@/domain/exercise/exercise.js';
 import type { ExerciseRepository } from '@/domain/exercise/exercise-repository.js';
 import type { MuscleGroupRepository } from '@/domain/muscle-group/muscle-group-repository.js';
 import { EquipmentNotFound } from '../erros/equipment-not-found.js';
@@ -10,31 +10,15 @@ import type { UseCase } from './use-case.js';
 
 type CreateExerciseInput = {
 	name: string;
+	type: ExerciseType;
 	isCustomized: boolean;
-	userId: string | null;
+	imgUrl: string | null;
 	equipmentId: string;
 	muscleGroupsIds: string[];
-};
-type CreateExerciseOutput = {
-	id: string;
-	name: string;
-	isCustomized: boolean;
 	userId: string | null;
-	equipment: {
-		id: string;
-		name: string;
-		createdAt: Date;
-		updatedAt: Date;
-	};
-	muscleGroups: {
-		id: string;
-		name: string;
-		createdAt: Date;
-		updatedAt: Date;
-	}[];
-	createdAt: Date;
-	updatedAt: Date;
 };
+
+type CreateExerciseOutput = Exercise;
 
 export default class CreateExercise implements UseCase<CreateExerciseInput, CreateExerciseOutput> {
 	constructor(
@@ -61,6 +45,8 @@ export default class CreateExercise implements UseCase<CreateExerciseInput, Crea
 			input.name.trim().toLowerCase(),
 			input.isCustomized,
 			input.userId,
+			input.type,
+			input.imgUrl,
 			equipment,
 			muscleGroups,
 			new Date(),

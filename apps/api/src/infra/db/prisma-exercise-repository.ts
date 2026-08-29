@@ -13,6 +13,8 @@ export default class PrismaExerciseRepository implements ExerciseRepository {
 				name: exercise.name,
 				isCustomized: exercise.isCustomized,
 				userID: exercise.userId,
+				type: exercise.type,
+				imgUrl: exercise.imgUrl,
 				equipmentId: exercise.equipment.id,
 				createdAt: exercise.createdAt,
 				updatedAt: exercise.updatedAt,
@@ -39,6 +41,8 @@ export default class PrismaExerciseRepository implements ExerciseRepository {
 			exerciseCreated.name,
 			exerciseCreated.isCustomized,
 			exerciseCreated.userID,
+			exerciseCreated.type,
+			exerciseCreated.imgUrl,
 			new Equipment(
 				exerciseCreated.equipment.id,
 				exerciseCreated.equipment.name,
@@ -73,6 +77,8 @@ export default class PrismaExerciseRepository implements ExerciseRepository {
 			exercise.name,
 			exercise.isCustomized,
 			exercise.userID,
+			exercise.type,
+			exercise.imgUrl,
 			new Equipment(
 				exercise.equipment.id,
 				exercise.equipment.name,
