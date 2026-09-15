@@ -13,16 +13,7 @@ export class PrismaUserRepository implements UserRepository {
 
 		if (!user) return null;
 
-		return new User(
-			user.id,
-			user.email,
-			user.name,
-			user.password,
-			user.role,
-			user.imgUrl,
-			user.createdAt,
-			user.updatedAt,
-		);
+		return new User(user.id, user.email, user.name, user.role, user.imgUrl, user.createdAt, user.updatedAt);
 	}
 
 	async findByEmail(email: string): Promise<User | null> {
@@ -34,16 +25,7 @@ export class PrismaUserRepository implements UserRepository {
 
 		if (!user) return null;
 
-		return new User(
-			user.id,
-			user.email,
-			user.name,
-			user.password,
-			user.role,
-			user.imgUrl,
-			user.createdAt,
-			user.updatedAt,
-		);
+		return new User(user.id, user.email, user.name, user.role, user.imgUrl, user.createdAt, user.updatedAt);
 	}
 	async create(user: User): Promise<User> {
 		const userCreated = await this.prismaClient.user.create({
@@ -51,7 +33,6 @@ export class PrismaUserRepository implements UserRepository {
 				id: user.id,
 				email: user.email,
 				name: user.name,
-				password: user.password,
 				role: user.role,
 				createdAt: user.createdAt,
 				updatedAt: user.updatedAt,
@@ -62,7 +43,6 @@ export class PrismaUserRepository implements UserRepository {
 			userCreated.id,
 			userCreated.email,
 			userCreated.name,
-			userCreated.password,
 			userCreated.role,
 			userCreated.imgUrl,
 			userCreated.createdAt,

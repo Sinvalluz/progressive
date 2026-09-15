@@ -1,6 +1,5 @@
 import fastifyCookie from '@fastify/cookie';
 import { fastifyCors } from '@fastify/cors';
-import jwt from '@fastify/jwt';
 import fastifySwagger from '@fastify/swagger';
 import ScalarApiReference from '@scalar/fastify-api-reference';
 import fastify, { type FastifyError } from 'fastify';
@@ -35,26 +34,6 @@ async function main() {
 
 	app.register(fastifyCookie, {
 		secret: env.COOKIE_SECRET,
-	});
-
-	app.register(jwt, {
-		secret: env.JWT_SECRET,
-		messages: {
-			badRequestErrorMessage: 'O formato esperado é: Authorization: Bearer [token]',
-			badCookieRequestErrorMessage: 'Não foi possível interpretar o cookie da requisição.',
-			noAuthorizationInHeaderMessage: 'Nenhum cabeçalho Authorization foi encontrado na requisição.',
-			noAuthorizationInCookieMessage: 'Nenhum token de autorização foi encontrado nos cookies da requisição.',
-			authorizationTokenExpiredMessage: 'O token de autorização expirou.',
-			authorizationTokenUntrusted: 'O token de autorização não é confiável.',
-			authorizationTokenUnsigned: 'O token de autorização não está assinado.',
-			authorizationTokenInvalid: (err) => {
-				return `O token de autorização é inválido: ${err.message}`;
-			},
-		},
-		cookie: {
-			cookieName: 'token',
-			signed: true,
-		},
 	});
 
 	// Tratamento de erros

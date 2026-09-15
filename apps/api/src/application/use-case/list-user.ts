@@ -7,7 +7,7 @@ export type ListUserInput = {
 	id: string;
 };
 
-export type ListUserOutput = Omit<User, 'password'>;
+export type ListUserOutput = User;
 
 export class ListUser implements UseCase<ListUserInput, ListUserOutput> {
 	constructor(private readonly userRepository: UserRepository) {}
@@ -19,8 +19,6 @@ export class ListUser implements UseCase<ListUserInput, ListUserOutput> {
 			throw new UserNotFound();
 		}
 
-		const { password, ...userWithoutPassword } = user;
-
-		return userWithoutPassword;
+		return user;
 	}
 }
