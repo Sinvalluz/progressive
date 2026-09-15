@@ -21,7 +21,7 @@ import { mePlugin } from './infra/http/plugins/me-plugin.js';
 import muscleGroupPlugin from './infra/http/plugins/muscle-group-plugin.js';
 import { RegisterPlugin } from './infra/http/plugins/register-plugin.js';
 
-function main() {
+async function main() {
 	const app = fastify().withTypeProvider<ZodTypeProvider>();
 
 	app.setValidatorCompiler(validatorCompiler);
@@ -57,18 +57,7 @@ function main() {
 		},
 	});
 
-	app.register(fastifySwagger, {
-		openapi: {
-			info: {
-				title: 'Progressive API',
-				description: 'Sample backend service',
-				version: '1.0.0',
-			},
-			servers: [],
-		},
-		transform: jsonSchemaTransform,
-	});
-
+	// Tratamento de erros
 	app.setErrorHandler((error: FastifyError, _, reply) => {
 		if (error instanceof AppError) {
 			return reply.code(error.statusCode).send({
@@ -101,20 +90,40 @@ function main() {
 
 	// Registro de rotas
 	app.register(RegisterPlugin);
-	app.register(LoginPlugin);
+	// app.register(LoginPlugin);
 	app.register(mePlugin);
 	app.register(logoutPlugin);
 	app.register(equipmentPlugin);
 	app.register(muscleGroupPlugin);
 	app.register(exercisePlugin);
 
+	// Config Swagger (Documentação da API)
+	app.register(fastifySwagger, {
+		openapi: {
+			info: {
+				title: 'Progressive API',
+				description: 'Sample backend service',
+				version: '1.0.0',
+			},
+			servers: [],
+		},
+		transform: jsonSchemaTransform,
+	});
+
+	// Scalar (Documentação da API)
 	app.register(ScalarApiReference, {
 		routePrefix: '/docs',
 	});
 
-	app.listen({ port: 3333, host: '0.0.0.0' }).then(() => {
-		console.log('🚀 servidor Rodando na porta http://localhost:3333');
-		console.log('📖 Documentação disponível em http://localhost:3333/docs');
+	app.listen({ port: env.port, host: '0.0.0.0' }, (err) => {
+		if (err) {
+			app.log.error(err);
+			process.exit(1);
+		}
+
+		console.log(`
+🚀 servidor Rodando na porta http://localhost:${env.port}
+📖 Documentação disponível em http://localhost:${env.port}/docs`);
 	});
 }
 

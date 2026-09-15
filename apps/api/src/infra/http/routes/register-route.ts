@@ -24,32 +24,14 @@ export class RegisterRoute {
 			handler: async (request, reply) => {
 				const body = request.body;
 
-				const user = await this.RegisterUser.execute({
+				await this.RegisterUser.execute({
 					name: body.name,
 					email: body.email,
 					password: body.password,
 					registrationToken: body.registrationToken,
 				});
 
-				const token = await reply.jwtSign(
-					{
-						id: user.id,
-						email: user.email,
-						role: user.role,
-					},
-					{ expiresIn: '7d' },
-				);
-
-				return reply
-					.setCookie('token', token, {
-						path: '/',
-						secure: true,
-						httpOnly: true,
-						signed: true,
-						sameSite: 'lax',
-					})
-					.code(201)
-					.send({});
+				return reply.code(201).send({ message: 'Usuário criado com sucesso' });
 			},
 		});
 	}

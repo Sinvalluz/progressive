@@ -1,6 +1,7 @@
 import type { RegistrationTokenRepository } from '@/domain/registration-token/registration-token-repository.js';
 import type { User } from '@/domain/user/user.js';
 import { InvalidRegistrationToken } from '../erros/invalid-registration-token.js';
+import type { AuthGateway } from '../gateway/auth-gateway.js';
 import type { CreateUser } from './create-user.js';
 import type { UseCase } from './use-case.js';
 
@@ -10,11 +11,13 @@ type RegisterUserInput = {
 	password: string;
 	registrationToken: string;
 };
-type RegisterUserOutput = Omit<User, 'password'>;
+
+type RegisterUserOutput = User;
 
 export class RegisterUser implements UseCase<RegisterUserInput, RegisterUserOutput> {
 	constructor(
 		private readonly createUser: CreateUser,
+		private readonly authGateway: AuthGateway,
 		private readonly registrationTokenRepository: RegistrationTokenRepository,
 	) {}
 	async execute(registerUserInput: RegisterUserInput): Promise<RegisterUserOutput> {
@@ -24,8 +27,12 @@ export class RegisterUser implements UseCase<RegisterUserInput, RegisterUserOutp
 			throw new InvalidRegistrationToken();
 		}
 
-		const user = await this.createUser.execute(registerUserInput);
+		const { id, name, email } = await this.authGateway.createUserByEmailAndPassword(
+			registerUserInput.email,
+			registerUserInput.name,
+			registerUserInput.password,
+		);
 
-		return user;
+		return await this.createUser.execute({ id: id, email: email, name: name });
 	}
 }
