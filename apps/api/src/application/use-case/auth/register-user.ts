@@ -1,9 +1,8 @@
+import { InvalidRegistrationToken } from '@/application/erros/invalid-registration-token.js';
+import type { AuthGateway } from '@/application/gateway/auth-gateway.js';
 import type { RegistrationTokenRepository } from '@/domain/registration-token/registration-token-repository.js';
-import type { User } from '@/domain/user/user.js';
-import { InvalidRegistrationToken } from '../erros/invalid-registration-token.js';
-import type { AuthGateway } from '../gateway/auth-gateway.js';
-import type { CreateUser } from './create-user.js';
-import type { UseCase } from './use-case.js';
+import type { CreateUser } from '../create-user.js';
+import type { UseCase } from '../use-case.js';
 
 type RegisterUserInput = {
 	email: string;
@@ -12,7 +11,11 @@ type RegisterUserInput = {
 	registrationToken: string;
 };
 
-type RegisterUserOutput = User;
+type RegisterUserOutput = {
+	accessToken: string;
+	expiresIn: number;
+	refreshToken: string;
+};
 
 export class RegisterUser implements UseCase<RegisterUserInput, RegisterUserOutput> {
 	constructor(
@@ -27,12 +30,18 @@ export class RegisterUser implements UseCase<RegisterUserInput, RegisterUserOutp
 			throw new InvalidRegistrationToken();
 		}
 
-		const { id, name, email } = await this.authGateway.createUserByEmailAndPassword(
+		const { user, session } = await this.authGateway.createUserByEmailAndPassword(
 			registerUserInput.email,
 			registerUserInput.name,
 			registerUserInput.password,
 		);
 
-		return await this.createUser.execute({ id: id, email: email, name: name });
+		await this.createUser.execute({
+			id: user.id,
+			email: user.email,
+			name: user.name,
+		});
+
+		return session;
 	}
 }

@@ -88,15 +88,6 @@ async function main() {
 		});
 	});
 
-	// Registro de rotas
-	app.register(RegisterPlugin);
-	// app.register(LoginPlugin);
-	app.register(mePlugin);
-	app.register(logoutPlugin);
-	app.register(equipmentPlugin);
-	app.register(muscleGroupPlugin);
-	app.register(exercisePlugin);
-
 	// Config Swagger (Documentação da API)
 	app.register(fastifySwagger, {
 		openapi: {
@@ -114,6 +105,15 @@ async function main() {
 	app.register(ScalarApiReference, {
 		routePrefix: '/docs',
 	});
+
+	// Registro de rotas
+	app.register(RegisterPlugin);
+	app.register(LoginPlugin);
+	app.register(mePlugin);
+	app.register(logoutPlugin);
+	app.register(equipmentPlugin);
+	app.register(muscleGroupPlugin);
+	app.register(exercisePlugin);
 
 	app.listen({ port: env.port, host: '0.0.0.0' }, (err) => {
 		if (err) {

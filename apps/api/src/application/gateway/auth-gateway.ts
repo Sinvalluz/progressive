@@ -1,7 +1,24 @@
+export type CreateUserResponse = {
+	user: {
+		id: string;
+		name: string;
+		email: string;
+	};
+	session: {
+		accessToken: string;
+		expiresIn: number;
+		refreshToken: string;
+	};
+};
+
+export type Session = {
+	accessToken: string;
+	expiresIn: number;
+	refreshToken: string;
+};
+
 export interface AuthGateway {
-	createUserByEmailAndPassword(
-		email: string,
-		name: string,
-		password: string,
-	): Promise<{ id: string; name: string; email: string }>;
+	createUserByEmailAndPassword(email: string, name: string, password: string): Promise<CreateUserResponse>;
+
+	signInWithPassword(email: string, password: string): Promise<Session>;
 }

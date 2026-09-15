@@ -1,20 +1,23 @@
-import type { GoTrueAdminApi } from '@supabase/supabase-js';
-import AuthUserCreationError from '@/application/erros/auth-user-creation-error.js';
+/** biome-ignore-all lint/style/noNonNullAssertion: <It will always return the email> */
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { EmailIsAlreadyInUse } from '@/application/erros/email-is-already-in-use.js';
-import type { AuthGateway } from '@/application/gateway/auth-gateway.js';
+import InternalServerError from '@/application/erros/internal-server-error.js';
+import { InvalidCredentialsError } from '@/application/erros/invalid-credentials.js';
+import { UserNotFound } from '@/application/erros/user-not-found.js';
+import type { AuthGateway, CreateUserResponse, Session } from '@/application/gateway/auth-gateway.js';
 
 export default class SupabaseGateway implements AuthGateway {
-	constructor(private readonly goTrueAdminApi: GoTrueAdminApi) {}
+	constructor(private readonly supabaseClient: SupabaseClient) {}
 
-	async createUserByEmailAndPassword(
-		email: string,
-		name: string,
-		password: string,
-	): Promise<{ id: string; name: string; email: string }> {
-		const { data, error } = await this.goTrueAdminApi.createUser({
-			email,
-			password,
-			user_metadata: { name },
+	async createUserByEmailAndPassword(email: string, name: string, password: string): Promise<CreateUserResponse> {
+		const { data, error } = await this.supabaseClient.auth.signUp({
+			email: email,
+			password: password,
+			options: {
+				data: {
+					name: name,
+				},
+			},
 		});
 
 		if (error) {
@@ -22,12 +25,55 @@ export default class SupabaseGateway implements AuthGateway {
 				throw new EmailIsAlreadyInUse();
 			}
 
-			throw new AuthUserCreationError();
+			if (error.code === 'over_email_send_rate_limit') {
+				throw new EmailIsAlreadyInUse();
+			}
+
+			console.log(error.code);
+
+			throw new InternalServerError();
 		}
 
-		if (!data.user) throw new AuthUserCreationError();
+		if (!data.user || !data.session) throw new InternalServerError();
 
-		// biome-ignore lint/style/noNonNullAssertion: <It will always return the email>
-		return { id: data.user.id, name: data.user.user_metadata.name, email: data.user.email! };
+		return {
+			user: {
+				id: data.user.id,
+				email: data.user.email!,
+				name: data.user.user_metadata.name,
+			},
+			session: {
+				accessToken: data.session.access_token,
+				expiresIn: data.session.expires_in,
+				refreshToken: data.session.refresh_token,
+			},
+		};
+	}
+
+	async signInWithPassword(email: string, password: string): Promise<Session> {
+		const { data, error } = await this.supabaseClient.auth.signInWithPassword({
+			email,
+			password,
+		});
+
+		if (error) {
+			if (error.code === 'user_not_found') {
+				throw new UserNotFound();
+			}
+
+			if (error.code === 'invalid_credentials') {
+				throw new InvalidCredentialsError();
+			}
+
+			throw new InternalServerError();
+		}
+
+		if (!data.session) throw new InternalServerError();
+
+		return {
+			accessToken: data.session.access_token,
+			expiresIn: data.session.expires_in,
+			refreshToken: data.session.refresh_token,
+		};
 	}
 }
