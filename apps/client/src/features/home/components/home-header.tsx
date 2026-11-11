@@ -26,9 +26,7 @@ export default function HomeHeader() {
 					<NavLink to={paths.auth.signIn.path}>Login</NavLink>
 
 					<Link to={paths.auth.signUp.path}>
-						<Button className='cursor-pointer font-semibold rounded-2xl bg-highlights hover:bg-highlights/70 text-white px-3'>
-							Cadastro
-						</Button>
+						<Button className='cursor-pointer font-semibold rounded-2xl px-3'>Cadastro</Button>
 					</Link>
 				</div>
 				<ModeToggle />

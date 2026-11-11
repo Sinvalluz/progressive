@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/sidebar';
 import { paths } from '@/config/path';
 
-export function AppSidebar() {
+export function HomeSidebar() {
 	const { setOpen } = useSidebar();
 
 	useEffect(() => {
