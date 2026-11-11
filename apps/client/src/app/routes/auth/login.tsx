@@ -1,5 +1,5 @@
 import { ScrollArea } from '@/components/ui/scroll-area';
-import AuthHeader from '@/features/auth/components/header';
+import AuthHeader from '@/features/auth/components/auth-header';
 import LoginMain from '@/features/auth/login/components/main';
 
 export default function LoginRoute() {

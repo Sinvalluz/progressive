@@ -41,7 +41,7 @@ export default function RegisterForm() {
 	return (
 		<form
 			onSubmit={form.handleSubmit(onSubmit)}
-			className='space-y-4'
+			className='space-y-4 w-full'
 		>
 			<HookFormController
 				label='Nome de usuário'
