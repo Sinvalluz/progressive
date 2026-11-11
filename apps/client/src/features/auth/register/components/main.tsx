@@ -4,7 +4,7 @@ import Form from './form';
 
 export default function RegisterMain() {
 	return (
-		<main className='space-y-8'>
+		<main className='space-y-8 px-1'>
 			<div className='space-y-2'>
 				<h1 className='font-bold text-[32px]'>Crie sua conta no Progressive</h1>
 				<p className='font-medium text-sm text-secondary-foreground'>

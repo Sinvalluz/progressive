@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 // import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
 import { paths } from '@/config/path';
-import HookFormController from '../../components/hook-form-controller';
+import HookFormController from '../../components/auth-input-group';
 import { LoginRequest } from '../services/login-request';
 import { type LoginFormData, LoginFormSchema } from '../types/login-request-type';
 

@@ -16,10 +16,6 @@ export const RegisterFormSchema = z
 			.string()
 			.min(6, 'A confirmação de senha deve ter pelo menos 6 caracteres.')
 			.max(99, 'A confirmação de senha deve ter no máximo 100 caracteres.'),
-		registrationToken: z
-			.string()
-			.min(1, 'O token de cadastro é obrigatório.')
-			.max(99, 'O token de cadastro deve ter no máximo 99 caracteres.'),
 	})
 	.refine((data) => data.password === data.confirmPassword, {
 		message: 'As senhas não coincidem.',

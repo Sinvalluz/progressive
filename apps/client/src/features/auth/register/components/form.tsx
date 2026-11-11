@@ -6,9 +6,9 @@ import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { paths } from '@/config/path';
-import HookFormController from '../../components/hook-form-controller';
+import HookFormController from '../../components/auth-input-group';
 import { registerRequest } from '../services/register-request';
-import { type RegisterFormData, RegisterFormSchema } from '../types/register-request-type';
+import { type RegisterFormData, RegisterFormSchema } from '../types/register-form';
 
 export default function RegisterForm() {
 	const form = useForm<RegisterFormData>({
@@ -18,7 +18,6 @@ export default function RegisterForm() {
 			email: '',
 			password: '',
 			confirmPassword: '',
-			registrationToken: '',
 		},
 	});
 
@@ -41,7 +40,7 @@ export default function RegisterForm() {
 	return (
 		<form
 			onSubmit={form.handleSubmit(onSubmit)}
-			className='space-y-4 w-full'
+			className='space-y-1 w-full '
 		>
 			<HookFormController
 				label='Nome de usuário'
@@ -75,14 +74,6 @@ export default function RegisterForm() {
 				type='password'
 				maxLength={100}
 			/>
-			<HookFormController
-				label='Token de cadastro'
-				name='registrationToken'
-				control={form.control}
-				placeholder='Insira o token de cadastro'
-				type='text'
-				maxLength={100}
-			/>
 
 			{registering.isError && (
 				<p className='text-red-500 text-sm'>
@@ -93,7 +84,7 @@ export default function RegisterForm() {
 
 			<Button
 				type='submit'
-				className='w-full p-4 h-auto font-bold cursor-pointer mt-2 bg-highlights text-white hover:bg-highlights/80 shadow-md'
+				className='w-full p-4 h-auto font-bold cursor-pointer mt-2'
 			>
 				{registering.isPending ? <Spinner /> : 'Criar conta'}
 			</Button>

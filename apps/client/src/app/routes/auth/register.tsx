@@ -9,12 +9,14 @@ export default function RegisterRouter() {
 			<section className='hidden lg:flex justify-center items-center flex-1 h-full'>
 				<Logo className='w-45.75 h-31.5 block' />
 			</section>
-			<ScrollArea className='flex-1 overflow-y-auto'>
-				<div className='px-0 lg:px-16 xl:px-32 h-full flex justify-center flex-col'>
-					<AuthHeader />
-					<RegisterMain />
-				</div>
-			</ScrollArea>
+			<div className='flex-1 overflow-y-auto flex items-center justify-center'>
+				<ScrollArea>
+					<div className='animate-up lg:max-w-110 px-0 lg:px-16 xl:px-32 h-full box-content'>
+						<AuthHeader />
+						<RegisterMain />
+					</div>
+				</ScrollArea>
+			</div>
 		</div>
 	);
 }
