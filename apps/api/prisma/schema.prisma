@@ -13,25 +13,18 @@ model User {
   name String
   role Role
   imgUrl String?
-  createdAt DateTime
-  updatedAt DateTime
+  createdAt DateTime @map("created_at")
+  updatedAt DateTime @map("updated_at")
 
   @@map("users")
   exercises Exercise[]
 }
 
-model RegistrationToken {
-  id String @id @db.Uuid
-  token String
-
-  @@map("registration_tokens")
-}
-
 model Equipment {
   id String @id @db.Uuid
   name String @unique
-  createdAt DateTime
-  updatedAt DateTime
+  createdAt DateTime @map("created_at")
+  updatedAt DateTime @map("updated_at")
 
   @@map("equipments")
   exercises Exercise[]
@@ -40,8 +33,8 @@ model Equipment {
 model MuscleGroup {
   id String @id @db.Uuid
   name String @unique
-  createdAt DateTime
-  updatedAt DateTime
+  createdAt DateTime @map("created_at")
+  updatedAt DateTime @map("updated_at")
 
   @@map("muscle_groups")
 
@@ -56,8 +49,8 @@ model Exercise {
   type  ExerciseType
   userID String? @db.Uuid
   equipmentId String @db.Uuid
-  createdAt DateTime
-  updatedAt DateTime
+  createdAt DateTime @map("created_at")
+  updatedAt DateTime @map("updated_at")
 
   @@map("exercises")
   equipment Equipment @relation(fields: [equipmentId], references: [id])
