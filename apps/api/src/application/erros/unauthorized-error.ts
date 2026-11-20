@@ -2,6 +2,6 @@ import AppError from './app-error.js';
 
 export class UnauthorizedError extends AppError {
 	constructor(message: string) {
-		super(409, message);
+		super(401, 'UNAUTHORIZED', message);
 	}
 }

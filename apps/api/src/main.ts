@@ -41,7 +41,7 @@ async function main() {
 	app.setErrorHandler((error: FastifyError, _, reply) => {
 		if (error instanceof AppError) {
 			return reply.code(error.statusCode).send({
-				message: error.message,
+				error: { code: error.code, message: error.message },
 			});
 		}
 
