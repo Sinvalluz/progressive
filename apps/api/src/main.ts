@@ -18,6 +18,7 @@ import { LoginPlugin } from './infra/http/plugins/login-plugin.js';
 import logoutPlugin from './infra/http/plugins/logout-plugin.js';
 import { mePlugin } from './infra/http/plugins/me-plugin.js';
 import muscleGroupPlugin from './infra/http/plugins/muscle-group-plugin.js';
+import { refreshPlugin } from './infra/http/plugins/refresh-plugin.js';
 import { RegisterPlugin } from './infra/http/plugins/register-plugin.js';
 
 async function main() {
@@ -93,6 +94,7 @@ async function main() {
 	app.register(equipmentPlugin);
 	app.register(muscleGroupPlugin);
 	app.register(exercisePlugin);
+	app.register(refreshPlugin);
 
 	app.listen({ port: env.port, host: '0.0.0.0' }, (err) => {
 		if (err) {

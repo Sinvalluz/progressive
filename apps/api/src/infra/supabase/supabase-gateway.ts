@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { EmailIsAlreadyInUse } from '@/application/erros/email-is-already-in-use.js';
 import InternalServerError from '@/application/erros/internal-server-error.js';
 import { InvalidCredentialsError } from '@/application/erros/invalid-credentials.js';
+import { UnauthorizedError } from '@/application/erros/unauthorized-error.js';
 import { UserNotFound } from '@/application/erros/user-not-found.js';
 import type { AuthGateway, CreateUserResponse, Session } from '@/application/gateway/auth-gateway.js';
 
@@ -75,5 +76,22 @@ export default class SupabaseGateway implements AuthGateway {
 			expiresIn: data.session.expires_in,
 			refreshToken: data.session.refresh_token,
 		};
+	}
+
+	async refreshSession(refreshToken: string): Promise<Session> {
+		const { data, error } = await this.supabaseClient.auth.refreshSession({ refresh_token: refreshToken });
+
+		if (error || !data.session) {
+			console.log(error);
+			throw new UnauthorizedError('O token de atualização enviado é inválido.');
+		}
+
+		const session: Session = {
+			accessToken: data.session.access_token,
+			expiresIn: data.session.expires_in,
+			refreshToken: data.session.refresh_token,
+		};
+
+		return session;
 	}
 }

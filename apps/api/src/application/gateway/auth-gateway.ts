@@ -19,6 +19,6 @@ export type Session = {
 
 export interface AuthGateway {
 	createUserByEmailAndPassword(email: string, name: string, password: string): Promise<CreateUserResponse>;
-
+	refreshSession(refreshToken: string): Promise<Session>;
 	signInWithPassword(email: string, password: string): Promise<Session>;
 }

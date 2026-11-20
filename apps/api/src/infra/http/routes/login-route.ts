@@ -28,6 +28,8 @@ export class LoginRoute {
 					password: body.password,
 				});
 
+				console.log(refreshToken);
+
 				return reply
 					.setCookie('access_token', accessToken, {
 						httpOnly: true,

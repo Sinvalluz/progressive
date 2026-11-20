@@ -1,14 +1,13 @@
-import { InvalidRegistrationToken } from '@/application/erros/invalid-registration-token.js';
+import { EmailIsAlreadyInUse } from '@/application/erros/email-is-already-in-use.js';
 import type { AuthGateway } from '@/application/gateway/auth-gateway.js';
-import type { RegistrationTokenRepository } from '@/domain/registration-token/registration-token-repository.js';
-import type { CreateUser } from '../create-user.js';
+import { User } from '@/domain/user/user.js';
+import type { UserRepository } from '@/domain/user/user-repository.js';
 import type { UseCase } from '../use-case.js';
 
 type RegisterUserInput = {
 	email: string;
 	name: string;
 	password: string;
-	registrationToken: string;
 };
 
 type RegisterUserOutput = {
@@ -19,15 +18,14 @@ type RegisterUserOutput = {
 
 export class RegisterUser implements UseCase<RegisterUserInput, RegisterUserOutput> {
 	constructor(
-		private readonly createUser: CreateUser,
 		private readonly authGateway: AuthGateway,
-		private readonly registrationTokenRepository: RegistrationTokenRepository,
+		private readonly userRepository: UserRepository,
 	) {}
 	async execute(registerUserInput: RegisterUserInput): Promise<RegisterUserOutput> {
-		const registrationToken = await this.registrationTokenRepository.find(registerUserInput.registrationToken);
+		const userExist = await this.userRepository.findByEmail(registerUserInput.email);
 
-		if (!registrationToken) {
-			throw new InvalidRegistrationToken();
+		if (userExist) {
+			throw new EmailIsAlreadyInUse();
 		}
 
 		const { user, session } = await this.authGateway.createUserByEmailAndPassword(
@@ -36,11 +34,9 @@ export class RegisterUser implements UseCase<RegisterUserInput, RegisterUserOutp
 			registerUserInput.password,
 		);
 
-		await this.createUser.execute({
-			id: user.id,
-			email: user.email,
-			name: user.name,
-		});
+		const userModel = new User(user.id, user.email, user.name, 'USER', null, new Date(), new Date());
+
+		await this.userRepository.create(userModel);
 
 		return session;
 	}

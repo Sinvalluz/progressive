@@ -12,5 +12,4 @@ export const RegisterRequestSchema = z.object({
 			/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>_\-\\[\]/+=~`]).+$/,
 			'A senha deve conter pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial.',
 		),
-	registrationToken: z.string().min(1, 'O token de registro é obrigatório.'),
 });
