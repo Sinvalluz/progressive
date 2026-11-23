@@ -14,7 +14,7 @@ export class MeRoute {
 	execute() {
 		this.fastify.withTypeProvider<ZodTypeProvider>().route({
 			method: 'GET',
-			url: paths.me,
+			url: paths.auth.me,
 			preHandler: jwtVerify,
 			schema: {
 				response: {

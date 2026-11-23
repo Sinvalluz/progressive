@@ -82,7 +82,6 @@ export default class SupabaseGateway implements AuthGateway {
 		const { data, error } = await this.supabaseClient.auth.refreshSession({ refresh_token: refreshToken });
 
 		if (error || !data.session) {
-			console.log(error);
 			throw new UnauthorizedError('O token de atualização enviado é inválido.');
 		}
 
@@ -93,5 +92,13 @@ export default class SupabaseGateway implements AuthGateway {
 		};
 
 		return session;
+	}
+
+	async signOut(accessToken: string): Promise<void> {
+		const { error } = await this.supabaseClient.auth.admin.signOut(accessToken);
+
+		if (error) {
+			throw new InternalServerError();
+		}
 	}
 }
