@@ -5,7 +5,7 @@ import RegisterMain from '@/features/auth/register/components/main';
 
 export default function RegisterRouter() {
 	return (
-		<div className='min-h-dvh flex p-4 justify-center w-full items-center gap-4'>
+		<div className='min-h-dvh flex p-4 justify-center w-full items-baseline sm:items-center gap-4'>
 			<section className='hidden lg:flex justify-center items-center flex-1 h-full'>
 				<Logo className='w-45.75 h-31.5 block' />
 			</section>

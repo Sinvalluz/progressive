@@ -35,7 +35,7 @@ export default function AuthInputGroup<T extends FieldValues>(props: AuthInputGr
 					>
 						{props.label}
 					</FieldLabel>
-					<InputGroup className='h-11.5'>
+					<InputGroup className='h-11.5 px-1'>
 						<InputGroupInput
 							{...field}
 							id={field.name}
@@ -44,10 +44,7 @@ export default function AuthInputGroup<T extends FieldValues>(props: AuthInputGr
 							maxLength={props.maxLength}
 							autoComplete='on'
 							placeholder={props.placeholder}
-							className={cn(
-								'bg-white [&:-webkit-autofill]:shadow-[0_0_0_1000px_white_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#111827]',
-								isPassword ? 'rounded-l-md' : 'rounded-md',
-							)}
+							className={cn(isPassword ? 'rounded-l-md' : 'rounded-md')}
 						/>
 						{isPassword && (
 							<InputGroupAddon align='inline-end'>

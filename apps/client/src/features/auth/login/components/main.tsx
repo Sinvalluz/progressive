@@ -6,9 +6,9 @@ export default function LoginMain() {
 	return (
 		<main className='space-y-8 flex-1'>
 			<div className='space-y-2'>
-				<h1 className='font-bold text-[32px]'>Bem-vindo de volta</h1>
+				<h1 className='font-bold text-[32px]'>Bem-vindo de volta ao Progressive!</h1>
 				<p className='font-medium text-sm text-secondary-foreground'>
-					Entre com suas credenciais para acessar o sistema.
+					Acesse sua conta e continue acompanhando sua evolução.
 				</p>
 			</div>
 			<LoginForm />
