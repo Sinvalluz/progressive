@@ -3,10 +3,12 @@ import { useMutation } from '@tanstack/react-query';
 import type { AxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 // import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
 import { paths } from '@/config/path';
+import type { ResponseError } from '@/types/response-error';
 import HookFormController from '../../components/auth-input-group';
 import { LoginRequest } from '../services/login-request';
 import { type LoginFormData, LoginFormSchema } from '../types/login-request-type';
@@ -27,8 +29,16 @@ export default function LoginForm() {
 		onSuccess: () => {
 			navigate(paths.dashboard.getHref());
 		},
-		onError: (error: AxiosError) => {
-			console.error(error.response?.data);
+		onError: (error: AxiosError<ResponseError>) => {
+			console.log(error);
+			toast.error(
+				error.response
+					? error.response?.data.error.message
+					: 'Erro ao tentar fazer login. Tente novamente mais tarde.',
+				{
+					position: 'bottom-right',
+				},
+			);
 		},
 	});
 
@@ -36,6 +46,7 @@ export default function LoginForm() {
 		registering.mutate(data);
 		form.reset();
 	}
+
 	return (
 		<form
 			onSubmit={form.handleSubmit(onSubmit)}
@@ -58,12 +69,12 @@ export default function LoginForm() {
 				maxLength={100}
 			/>
 
-			{registering.isError && (
+			{/* {registering.isError && (
 				<p className='text-red-500 text-sm'>
 					{(registering.error as AxiosError<{ message: string }>)?.response?.data?.message ??
 						'Erro ao fazer login. Tente novamente mais tarde.'}
 				</p>
-			)}
+			)} */}
 
 			{/* Implementar depois */}
 			{/* <div className='flex items-center gap-2.5'>

@@ -3,9 +3,11 @@ import { useMutation } from '@tanstack/react-query';
 import type { AxiosError } from 'axios';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { paths } from '@/config/path';
+import type { ResponseError } from '@/types/response-error';
 import HookFormController from '../../components/auth-input-group';
 import { registerRequest } from '../services/register-request';
 import { type RegisterFormData, RegisterFormSchema } from '../types/register-form';
@@ -28,8 +30,16 @@ export default function RegisterForm() {
 		onSuccess: () => {
 			navigate(paths.dashboard.getHref());
 		},
-		onError: (error: AxiosError) => {
-			console.error(error.response?.data);
+		onError: (error: AxiosError<ResponseError>) => {
+			console.error(error);
+			toast.error(
+				error.response
+					? error.response?.data.error.message
+					: 'Erro ao tentar fazer o cadastro. Tente novamente mais tarde.',
+				{
+					position: 'bottom-right',
+				},
+			);
 		},
 	});
 
@@ -74,13 +84,6 @@ export default function RegisterForm() {
 				type='password'
 				maxLength={100}
 			/>
-
-			{registering.isError && (
-				<p className='text-red-500 text-sm'>
-					{(registering.error as AxiosError<{ message: string }>)?.response?.data?.message ??
-						'Erro ao fazer o cadastro. Tente novamente mais tarde.'}
-				</p>
-			)}
 
 			<Button
 				type='submit'
