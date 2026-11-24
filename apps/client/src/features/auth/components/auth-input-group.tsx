@@ -49,7 +49,7 @@ export default function AuthInputGroup<T extends FieldValues>(props: AuthInputGr
 						{isPassword && (
 							<InputGroupAddon align='inline-end'>
 								<IconPassword
-									className='cursor-pointer text-muted-foreground bg-background'
+									className='cursor-pointer text-muted-foreground bg-transparent'
 									size={20}
 									onClick={() => setShowPassword(!showPassword)}
 									onMouseDown={(e) => e.preventDefault()}
