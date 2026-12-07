@@ -106,7 +106,7 @@
 	--primary-foreground: #101010;
 	--primary-hover: #303030;
 	--secondary: #08090a;
-	--secondary-foreground: #8a8f98;
+	--secondary-foreground: #fafafa;
 	--muted: oklch(0.269 0 0);
 	--muted-foreground: oklch(0.708 0 0);
 	--accent: oklch(0.269 0 0);
